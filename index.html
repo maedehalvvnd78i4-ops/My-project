@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه هوشمند ارزیابی خطر سکته قلبی</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080e1b;
+    --panel: #111c30;
+    --panel2: #15243b;
+    --cyan: #00d9ff;
+    --blue: #477bff;
+    --text: #edf5ff;
+    --muted: #91a2bc;
+    --border: rgba(130,170,220,.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(0,217,255,.09), transparent 25%),
+        radial-gradient(circle at 10% 85%, rgba(71,123,255,.10), transparent 30%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.container {
+    width: min(1150px, 92%);
+    margin: auto;
+    padding: 35px 0 60px;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 65px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    display: grid;
+    place-items: center;
+    color: #071321;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.logo h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.logo span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #8eeec6;
+    font-size: 12px;
+    background: rgba(46,220,150,.08);
+    border: 1px solid rgba(46,220,150,.2);
+    padding: 9px 15px;
+    border-radius: 30px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #35df9b;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #35df9b;
+}
+
+/* Hero */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+    margin-bottom: 50px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid rgba(0,217,255,.25);
+    color: var(--cyan);
+    background: rgba(0,217,255,.07);
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 4vw, 43px);
+    line-height: 1.7;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 2.2;
+    font-size: 14px;
+    max-width: 610px;
+}
+
+.hero-visual {
+    width: 220px;
+    height: 190px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,217,255,.18);
+    border-radius: 28px;
+    background:
+        linear-gradient(145deg, rgba(0,217,255,.10), rgba(71,123,255,.04));
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.visual-grid {
+    width: 125px;
+    height: 125px;
+    border: 1px solid rgba(0,217,255,.35);
+    border-radius: 25px;
+    transform: rotate(45deg);
+    position: relative;
+    box-shadow: 0 0 35px rgba(0,217,255,.10);
+}
+
+.visual-grid::before,
+.visual-grid::after {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(0,217,255,.35);
+    border-radius: 17px;
+}
+
+.visual-grid::after {
+    inset: 38px;
+    background: rgba(0,217,255,.13);
+}
+
+.visual-dot {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.dot-one { top: 28px; left: 35px; }
+.dot-two { bottom: 30px; right: 35px; }
+.dot-three { top: 50%; right: 24px; }
+
+/* Main panel */
+
+.main-panel {
+    background: linear-gradient(145deg, rgba(19,31,51,.96), rgba(12,22,39,.96));
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.22);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.panel-header h2 {
+    font-size: 19px;
+}
+
+.panel-header p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.step {
+    color: var(--cyan);
+    font-size: 12px;
+    background: rgba(0,217,255,.08);
+    padding: 9px 14px;
+    border-radius: 10px;
+}
+
+/* Inputs */
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.input-box {
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+    padding: 19px;
+    border-radius: 17px;
+    transition: .25s;
+}
+
+.input-box:hover,
+.input-box:focus-within {
+    border-color: rgba(0,217,255,.5);
+    background: rgba(0,217,255,.035);
+}
+
+.input-box label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.input-box small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 13px;
+}
+
+.input-box input {
+    width: 100%;
+    background: #0a1425;
+    border: 1px solid rgba(130,170,220,.15);
+    outline: none;
+    border-radius: 10px;
+    padding: 13px 14px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.input-box input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0,217,255,.08);
+}
+
+.input-box input::placeholder {
+    color: #64748b;
+}
+
+/* Button */
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 14px 25px;
+    transition: .25s;
+}
+
+.submit-btn {
+    flex: 1;
+    color: #071321;
+    background: linear-gradient(100deg, var(--cyan), #65a6ff);
+    box-shadow: 0 8px 25px rgba(0,217,255,.15);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0,217,255,.25);
+}
+
+.reset-btn {
+    background: rgba(255,255,255,.06);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.reset-btn:hover {
+    background: rgba(255,255,255,.1);
+    color: white;
+}
+
+/* Result */
+
+.result {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid rgba(0,217,255,.25);
+    background: rgba(0,217,255,.05);
+    animation: appear .4s ease;
+}
+
+.result h3 {
+    color: var(--cyan);
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.result p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.result-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.result-item {
+    background: rgba(255,255,255,.04);
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.result-item span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.result-item strong {
+    color: white;
+    font-size: 14px;
+}
+
+/* Footer */
+
+.note {
+    margin-top: 22px;
+    padding: 15px 18px;
+    border-radius: 12px;
+    background: rgba(255,190,80,.06);
+    border: 1px solid rgba(255,190,80,.17);
+    color: #d7bd8c;
+    font-size: 11px;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 35px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 700px) {
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-visual {
+        width: 100%;
+        height: 150px;
+    }
+
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-panel {
+        padding: 20px;
+    }
+
+    .panel-header {
+        align-items: flex-start;
+    }
+
+    .result-values {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        margin-bottom: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">AI</div>
+            <div>
+                <h2>Cardio AI</h2>
+                <span>سامانه تحلیل هوشمند داده‌های قلبی</span>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            سیستم آماده دریافت داده
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tag">نسل جدید تحلیل داده‌های پزشکی</div>
+
+            <h1>
+                ارزیابی هوشمند
+                <span>ریسک سکته قلبی</span>
+            </h1>
+
+            <p>
+                در این سامانه، شش شاخص منتخب از داده‌های فیزیولوژیکی
+                دریافت می‌شوند تا بستری برای تحلیل و ارزیابی اطلاعات
+                با استفاده از الگوریتم‌های هوش مصنوعی فراهم شود.
+            </p>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-grid"></div>
+            <span class="visual-dot dot-one"></span>
+            <span class="visual-dot dot-two"></span>
+            <span class="visual-dot dot-three"></span>
+        </div>
+    </section>
+
+    <main class="main-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>اطلاعات و شاخص‌های بیمار</h2>
+                <p>مقادیر شش ویژگی منتخب را وارد کنید.</p>
+            </div>
+            <div class="step">مرحله 01 / 01</div>
+        </div>
+
+        <form id="patientForm">
+
+            <div class="input-grid">
+
+                <div class="input-box">
+                    <label for="t_wave_inversion">وارونگی موج T</label>
+                    <small>وضعیت وارونگی موج T در سیگنال قلبی</small>
+                    <input type="number" id="t_wave_inversion"
+                           placeholder="مقدار را وارد کنید" step="any" required>
+                </div>
+
+                <div class="input-box">
+                    <label for="lf_hf_ratio">نسبت LF / HF</label>
+                    <small>نسبت مؤلفه‌های فرکانسی پایین و بالا</small>
+                    <input type="number" id="lf_hf_ratio"
+                           placeholder="مقدار را وارد کنید" step="any" required>
+                </div>
+
+                <div class="input-box">
+                    <label for="p_wave_amplitude">دامنه موج P</label>
+                    <small>دامنه موج P در سیگنال الکتروکاردیوگرام</small>
+                    <input type="number" id="p_wave_amplitude"
+                           placeholder="مقدار را وارد کنید" step="any" required>
+                </div>
+
+                <div class="input-box">
+                    <label for="qt_interval">فاصله QT</label>
+                    <small>مدت زمان فاصله QT</small>
+                    <input type="number" id="qt_interval"
+                           placeholder="مقدار را وارد کنید" step="any" required>
+                </div>
+
+                <div class="input-box">
+                    <label for="bmi">شاخص توده بدنی (BMI)</label>
+                    <small>نسبت وزن به مجذور قد</small>
+                    <input type="number" id="bmi"
+                           placeholder="مقدار را وارد کنید" step="any" required>
+                </div>
+
+                <div class="input-box">
+                    <label for="rr_variability">تغییرپذیری فاصله RR</label>
+                    <small>میزان تغییر فاصله بین ضربان‌های متوالی</small>
+                    <input type="number" id="rr_variability"
+                           placeholder="مقدار را وارد کنید" step="any" required>
+                </div>
+
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="submit-btn">
+                    ثبت و بررسی اطلاعات
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    پاک کردن
+                </button>
+            </div>
+
+        </form>
+
+        <div class="result" id="result">
+            <h3>اطلاعات با موفقیت ثبت شد</h3>
+            <p>
+                مقادیر واردشده آماده پردازش هستند. این نسخه فقط اطلاعات
+                را دریافت و نمایش می‌دهد و هنوز پیش‌بینی خطر سکته انجام نمی‌دهد.
+            </p>
+
+            <div class="result-values" id="resultValues"></div>
+        </div>
+
+        <div class="note">
+            توجه: این سامانه در نسخه فعلی ابزار ثبت داده است و خروجی تشخیصی پزشکی
+            ارائه نمی‌دهد. برای پیاده‌سازی پیش‌بینی واقعی باید تمام متغیرها،
+            آستانه‌ها و ساختار کامل درخت تصمیم اصلی در مدل اعمال شوند.
+        </div>
+
+    </main>
+
+    <footer>
+        CARDIO AI · Intelligent Medical Data Analysis Platform
+    </footer>
+
+</div>
+
+<script>
+const form = document.getElementById("patientForm");
+const result = document.getElementById("result");
+const resultValues = document.getElementById("resultValues");
+
+const fields = [
+    { id: "t_wave_inversion", label: "وارونگی موج T" },
+    { id: "lf_hf_ratio", label: "نسبت LF / HF" },
+    { id: "p_wave_amplitude", label: "دامنه موج P" },
+    { id: "qt_interval", label: "فاصله QT" },
+    { id: "bmi", label: "شاخص توده بدنی" },
+    { id: "rr_variability", label: "تغییرپذیری RR" }
+];
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    resultValues.innerHTML = "";
+
+    fields.forEach(function(field) {
+        const value = document.getElementById(field.id).value;
+
+        const item = document.createElement("div");
+        item.className = "result-item";
+
+        const label = document.createElement("span");
+        label.textContent = field.label;
+
+        const strong = document.createElement("strong");
+        strong.textContent = value;
+
+        item.appendChild(label);
+        item.appendChild(strong);
+        resultValues.appendChild(item);
+    });
+
+    result.style.display = "block";
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+form.addEventListener("reset", function() {
+    result.style.display = "none";
+});
+</script>
+
+</body>
+</html>
